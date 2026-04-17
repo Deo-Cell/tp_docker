@@ -1,0 +1,29 @@
+# Dependencies
+node_modules
+
+# Git
+.git
+.gitignore
+
+# Environment (secrets)
+.env
+.env.local
+.env.production
+
+# Documentation
+*.md
+
+# Build artifacts
+dist
+coverage
+
+# CI/CD
+.github
+
+# Docker (éviter la récursion)
+docker-compose*.yml
+Dockerfile
+
+# OS
+.DS_Store
+*.log

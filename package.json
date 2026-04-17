@@ -1,0 +1,28 @@
+{
+  "name": "tp-docker-todo-api",
+  "version": "1.0.0",
+  "description": "API de gestion de tâches conteneurisée — TP Docker CI/CD",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "test": "jest --coverage --forceExit --detectOpenHandles",
+    "lint": "eslint src/"
+  },
+  "keywords": ["docker", "cicd", "todo", "api"],
+  "author": "Deogratias Patinvoh",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2",
+    "pg": "^8.13.1",
+    "redis": "^4.7.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "supertest": "^7.0.0",
+    "eslint": "^8.57.1",
+    "nodemon": "^3.1.9"
+  }
+}
