@@ -1,4 +1,16 @@
 const request = require('supertest');
+
+// Mocks des connexions BDD car la CI ne lance pas les services Docker pour les tests unitaires / lint
+jest.mock('../src/db', () => ({
+  pool: {
+    query: jest.fn().mockRejectedValue(new Error('No DB')),
+  },
+}));
+
+jest.mock('../src/cache', () => ({
+  getRedisClient: jest.fn().mockRejectedValue(new Error('No Cache')),
+}));
+
 const app = require('../src/app');
 
 describe('GET /health', () => {
