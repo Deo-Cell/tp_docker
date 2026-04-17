@@ -21,6 +21,15 @@ FROM node:20-alpine AS production
 
 WORKDIR /app
 
+# Suppression de npm, yarn et corepack pour éviter les CVE liées à ces outils
+RUN rm -rf /usr/local/lib/node_modules/npm \
+           /usr/local/bin/npm \
+           /usr/local/bin/npx \
+           /opt/yarn* \
+           /usr/local/bin/yarn* \
+           /usr/local/bin/corepack \
+           /usr/local/lib/node_modules/corepack
+
 # Création d'un utilisateur non-root pour la sécurité
 RUN addgroup -S appgroup && adduser -S appuser -G appgroup
 
