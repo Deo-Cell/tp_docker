@@ -1,5 +1,5 @@
 # ============= STAGE 1 : Builder =============
-FROM node:20.12-alpine3.19 AS builder
+FROM node:20-alpine AS builder
 
 WORKDIR /app
 
@@ -17,7 +17,7 @@ COPY . .
 RUN npm prune --production
 
 # ============= STAGE 2 : Production =============
-FROM node:20.12-alpine3.19 AS production
+FROM node:20-alpine AS production
 
 WORKDIR /app
 
